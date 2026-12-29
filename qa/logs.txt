@@ -1,0 +1,10 @@
+[debug] [vite] connecting...
+[debug] [vite] connected.
+[info] [HIGHER] Level verified: 113 platforms, worst gap 1.46m (limit 7.55m), worst rise 1.88m (limit 2.03m), summit at 205.3m.
+title: {"state":"title","validation":{"platforms":113,"worstGap":1.4571473952758207,"worstRise":1.881995443803138,"worstGapPair":[66,67],"worstRisePair":[16,17],"maxGapAllowed":7.5525,"maxRiseAllowed":2.030625,"maxHopHeight":2.7075,"maxHorizontalReach":10.07}}
+01-courtyard: {"state":"playing","alt":"0.0","best":"0.0 m","toast":"COURTYARD · 0.0 m","hud":"","pause":"modal-overlay hidden","summit":"modal-overlay hidden","fatal":""}
+02-scaffold: {"state":"playing","alt":"35.1","best":"0.0 m","toast":"SCAFFOLD · 35.1 m","hud":"","pause":"modal-overlay hidden","summit":"modal-overlay hidden","fatal":""}
+03-cloudline: {"state":"playing","alt":"90.4","best":"35.1 m","toast":"CLOUDLINE · 90.4 m","hud":"","pause":"modal-overlay hidden","summit":"modal-overlay hidden","fatal":""}
+04-summit-approach: {"state":"playing","alt":"205.3","best":"90.4 m","toast":"DAWN SUMMIT · 205.3 m","hud":"","pause":"modal-overlay hidden","summit":"modal-overlay hidden","fatal":""}
+05-summit-screen: {"state":"summit","alt":"205.3","best":"205.3 m","toast":"DAWN SUMMIT · 205.3 m","hud":"hidden","pause":"modal-overlay hidden","summit":"modal-overlay","fatal":""}
+06-pause: {"state":"paused","alt":"205.3","best":"205.3 m","toast":"The chair will wait. It is very patient.","hud":"","pause":"modal-overlay","summit":"modal-overlay hidden","fatal":""}
