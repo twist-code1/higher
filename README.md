@@ -40,6 +40,7 @@ npm run preview
 | `R` | Recover from a wipeout; hold to reset to the last spawn |
 | `Esc` | Pause or resume |
 | `M` | Mute |
+| Title / Pause: `RAIN ON / OFF` | Turn the rain, puddle ripples, and rain sound on or off |
 | `Enter` | Climb from the title screen |
 | `L` | Lock the mouse cursor for orbit dragging |
 | Drag | Orbit the chase camera |
@@ -49,6 +50,7 @@ npm run preview
 - **Purist**: no checkpoints. Every fall returns you to the start.
 - **Checkpoints**: glowing lanterns at 35 m, 90 m, and 145 m become respawn points once reached. Switch mode on the title or pause screen.
 - **Quality**: `ULTRA` (default), `HIGH`, and `BALANCED`, choosing shadow map size 4096 / 2048 / 1024, pixel-ratio cap, GTAO, and particle density. The chosen quality is stored in `localStorage`. Add `?quality=BALANCED` to force a preset.
+- **Rain**: `ON` (default) or `OFF`. Turning rain off removes the rain streaks, the puddle ripples, and the rain sound. The choice is stored in `localStorage`. Add `?rain=0` to the URL to start with rain off.
 
 ## Biomes
 

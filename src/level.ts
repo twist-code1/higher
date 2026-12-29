@@ -193,6 +193,7 @@ export class Level {
   steamOrigins: { x: number; y: number; z: number }[] = []
   checkpointsMode = false
   activeCheckpointLevel = 0
+  rainEnabled = true
 
   sky!: SkyDome
   clouds!: CloudSea
@@ -1430,6 +1431,10 @@ export class Level {
     this.scene.add(this.motes.points)
   }
 
+  setRainEnabled(enabled: boolean): void {
+    this.rainEnabled = enabled
+  }
+
   setCheckpointsMode(enabled: boolean): void {
     this.checkpointsMode = enabled
     if (!enabled) this.activeCheckpointLevel = 0
@@ -1476,10 +1481,12 @@ export class Level {
     const wx = ctx.windX * 1.7
     const wz = ctx.windZ * 1.7
     const streakCenter = _tmp.set(playerPos.x, playerPos.y + 2.0, playerPos.z)
-    this.rain.update(time, streakCenter, wx, wz, biome.rain, 0.6)
+    const rainAmount = this.rainEnabled ? biome.rain : 0
+    this.rain.update(time, streakCenter, wx, wz, rainAmount, 0.6)
     const windAmount = THREE.MathUtils.clamp(biome.clouds * (1 - biome.rain) * 0.62, 0, 1)
     this.windStreaks.update(time, streakCenter, wx * 1.2, wz * 1.2, windAmount, 0.62)
-    this.ripples.update(time, THREE.MathUtils.clamp(0.22 + biome.rain * 0.78, 0.2, 1))
+    const rippleAmount = this.rainEnabled ? THREE.MathUtils.clamp(0.22 + biome.rain * 0.78, 0.2, 1) : 0
+    this.ripples.update(time, rippleAmount)
     this.steam.update(time, ctx.windX, ctx.windZ, ctx.pixelRatio)
     this.motes.update(time, playerPos, ctx.pixelRatio, biome.pollen)
 

@@ -68,6 +68,13 @@ app.innerHTML = `
             <button type="button" data-quality="BALANCED">BALANCED</button>
           </div>
         </div>
+        <div class="opt-group">
+          <span class="opt-label">RAIN</span>
+          <div class="pill-toggle">
+            <button type="button" data-rain="on" class="active">ON</button>
+            <button type="button" data-rain="off">OFF</button>
+          </div>
+        </div>
       </div>
       <div class="title-best">PERSONAL BEST <b id="title-best">—</b></div>
       <div class="title-foot">
@@ -155,6 +162,13 @@ app.innerHTML = `
             <button type="button" data-mode="checkpoints">CHECKPOINTS</button>
           </div>
         </div>
+        <div class="opt-group">
+          <span class="opt-label">RAIN</span>
+          <div class="pill-toggle">
+            <button type="button" data-rain="on" class="active">ON</button>
+            <button type="button" data-rain="off">OFF</button>
+          </div>
+        </div>
         <span class="hud-hint">Purist: no checkpoints. Checkpoints: lanterns at 35 m, 90 m and 145 m.</span>
       </div>
       <div class="modal-foot">WASD / ARROWS ride · SPACE hold + release to hop · SHIFT burst · Q E trim · R recover, hold reset · M mute · L lock cursor</div>
@@ -202,6 +216,7 @@ let canvas: HTMLCanvasElement
 
 let selectedMode: GameMode = 'purist'
 let qualityName: QualityName = 'ULTRA'
+let rainEnabled = true
 let debugMode = false
 let debugSpawns: SpawnPoint[] = []
 let runTime = 0
@@ -347,6 +362,12 @@ function refreshQualityUI(): void {
   })
 }
 
+function refreshRainUI(): void {
+  document.querySelectorAll<HTMLButtonElement>('[data-rain]').forEach((btn) => {
+    btn.classList.toggle('active', (btn.dataset.rain === 'on') === rainEnabled)
+  })
+}
+
 function updateMuteUI(): void {
   const icon = document.getElementById('mute-icon')
   const btn = document.getElementById('btn-mute')
@@ -425,6 +446,14 @@ function applyMode(mode: GameMode, midRun: boolean): void {
       3000,
     )
   }
+}
+
+function applyRain(enabled: boolean, midRun: boolean): void {
+  rainEnabled = enabled
+  writeStorage('higher.rain', enabled ? 'on' : 'off')
+  refreshRainUI()
+  level.setRainEnabled(enabled)
+  if (midRun) showToast('RAIN ' + (enabled ? 'ON' : 'OFF'), enabled ? 'The sky is back.' : 'No rain. The puddles stay still.', 2200)
 }
 
 function applyQuality(q: QualityName): void {
@@ -688,6 +717,11 @@ function bindUI(): void {
       if (q === 'ULTRA' || q === 'HIGH' || q === 'BALANCED') applyQuality(q)
     })
   })
+  document.querySelectorAll<HTMLButtonElement>('[data-rain]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyRain(btn.dataset.rain !== 'off', state === 'paused' || state === 'playing')
+    })
+  })
   window.addEventListener('pointerdown', () => void audio.unlock(), { passive: true })
   window.addEventListener('resize', () => pipeline.resize(window.innerWidth, window.innerHeight))
   document.addEventListener('visibilitychange', () => {
@@ -822,7 +856,7 @@ function audioState(): AudioFrameState {
   const b = sampleBiome(alt)
   return {
     altitude: alt,
-    rain: b.rain,
+    rain: rainEnabled ? b.rain : 0,
     wind: b.wind,
     clouds: b.clouds,
     speed: physics.speed,
@@ -838,7 +872,7 @@ function audioState(): AudioFrameState {
 function titleAudioState(): AudioFrameState {
   return {
     altitude: 0,
-    rain: 1,
+    rain: rainEnabled ? 1 : 0,
     wind: 0.3,
     clouds: 0,
     speed: 0,
@@ -1009,8 +1043,13 @@ async function init(): Promise<void> {
   if (!params.get('quality') && (savedQuality === 'ULTRA' || savedQuality === 'HIGH' || savedQuality === 'BALANCED')) qualityName = savedQuality
   const savedMode = readStorage('higher.mode')
   if (savedMode === 'purist' || savedMode === 'checkpoints') selectedMode = savedMode
+  const rainParam = (params.get('rain') ?? '').toLowerCase()
+  if (rainParam === '0' || rainParam === 'off' || rainParam === 'false') rainEnabled = false
+  else if (rainParam === '1' || rainParam === 'on' || rainParam === 'true') rainEnabled = true
+  else rainEnabled = readStorage('higher.rain') !== 'off'
   refreshModeUI()
   refreshQualityUI()
+  refreshRainUI()
 
   setLoader('Waking the renderer', 4)
   await nextFrame()
@@ -1039,6 +1078,7 @@ async function init(): Promise<void> {
   const mats = createMaterials(lib)
   level = new Level(scene, mats, pipeline.preset)
   level.setCheckpointsMode(selectedMode === 'checkpoints')
+  level.setRainEnabled(rainEnabled)
   setLoader('Balancing on one wheel', 86)
   await nextFrame()
 
