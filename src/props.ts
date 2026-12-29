@@ -99,7 +99,7 @@ export function createMaterials(lib: TextureLibrary): MaterialBank {
   return {
     concrete: textured(lib.concrete, 0xffffff, { metalness: 0.02, envMapIntensity: 1.05 }, 0.95, 0.38),
     concreteDark: textured(lib.concrete, 0x8794a1, { metalness: 0.02, envMapIntensity: 1.0 }, 0.95, 0.38),
-    concreteTrim: std(0x4c5663, 0.86, 0.02),
+    concreteTrim: textured(lib.concrete, 0x8f9aa8, { metalness: 0.02, envMapIntensity: 1.0 }, 0.95, 0.4),
     stuccoTeal: textured(lib.stuccoTeal, 0xffffff, {}, 0.8, 0.35),
     stuccoOchre: textured(lib.stuccoOchre, 0xffffff, {}, 0.8, 0.35),
     stuccoSlate: textured(lib.stuccoSlate, 0xffffff, {}, 0.8, 0.35),

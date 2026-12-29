@@ -1087,12 +1087,14 @@ export class Level {
         }
       }
       // Setback collars between tiers.
-      const collar = meshAt(new THREE.CylinderGeometry(rBot + 0.32, rBot + 0.32, 0.55, 16), mats.concreteTrim, 0, y0 + 0.12, 0)
+      const collarGeo = tileCylinderUV(new THREE.CylinderGeometry(rBot + 0.32, rBot + 0.32, 0.55, 16), 12, 1)
+      const collar = meshAt(collarGeo, mats.concreteTrim, 0, y0 + 0.12, 0)
       tower.add(collar)
     })
     for (const y of [8, 21, 48, 63, 77, 102, 117, 131, 158, 174, 191, 207]) {
       const r = towerRadiusAt(y) + 0.14
-      const ring = meshAt(new THREE.CylinderGeometry(r, r, 0.28, 16, 1, true), mats.concreteTrim, 0, y, 0)
+      const ringGeo = tileCylinderUV(new THREE.CylinderGeometry(r, r, 0.28, 16, 1, true), 10, 1)
+      const ring = meshAt(ringGeo, mats.concreteTrim, 0, y, 0)
       tower.add(ring)
     }
     // Gold collar and finial where the spire meets the sunrise.
