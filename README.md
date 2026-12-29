@@ -8,6 +8,10 @@ Built with Vite, TypeScript, Three.js, and Rapier3D. All textures, models, audio
 
 This game was coded absolutely by AI. Every source file, the logo, and this README were written by AI. No human wrote the code by hand.
 
+## Play online
+
+GitHub Pages hosts the production build: https://twist-code1.github.io/higher/ . Every push to `main` rebuilds and redeploys the game through GitHub Actions.
+
 ## Run
 
 ```bash

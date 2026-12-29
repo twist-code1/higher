@@ -45,7 +45,7 @@ app.innerHTML = `
 
   <div id="title-screen" class="overlay hidden">
     <div class="title-wrap">
-      <img class="title-mark" src="/logo.svg" alt="" draggable="false" />
+      <img class="title-mark" src="./logo.svg" alt="" draggable="false" />
       <div class="title-kicker">Only up. But worse.</div>
       <h1 class="title-logo">HIGHER</h1>
       <p class="title-sub">A Raccoon. A Unicycle. Zero Excuses.</p>
